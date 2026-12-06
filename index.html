@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rasaili · رسائلي: all your chats in one app</title>
+<meta name="description" content="Rasaili is a Windows app that puts Snapchat, Discord, Instagram and WhatsApp in one inbox.">
+<link rel="icon" href="icon-64.png">
+<style>
+:root{--bg:#1a0f15;--acc:#f0b8c8;--acc2:#ff7aa8;--cream:#f6e9e1;--mut:rgba(246,233,225,.66);--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.05)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font:16px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.bgx{position:fixed;inset:0;overflow:hidden;z-index:-1}
+.bgx i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 20s ease-in-out infinite alternate}
+.bgx i:nth-child(1){width:620px;height:620px;background:#6b2a48;left:-200px;top:-200px}
+.bgx i:nth-child(2){width:520px;height:520px;background:#3b2430;right:-150px;top:40%;animation-duration:26s}
+.bgx i:nth-child(3){width:380px;height:380px;background:#a13d6a;left:40%;top:70%;opacity:.3}
+.bgx i:nth-child(4){width:300px;height:300px;background:#2a5d7a;right:20%;top:-80px;opacity:.25;animation-duration:30s}
+@keyframes drift{to{transform:translate(80px,60px) scale(1.15)}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;gap:14px;padding:20px 0}
+nav img{width:34px;height:34px;border-radius:9px}
+nav b{font-size:17px}
+nav .sp{flex:1}
+nav a,nav button{font:inherit;font-size:14px;color:var(--mut);text-decoration:none;background:none;border:1px solid transparent;padding:7px 12px;border-radius:10px;cursor:pointer}
+nav a:hover,nav button:hover{color:var(--cream);background:var(--glass)}
+nav button{border-color:var(--line)}
+.hero{text-align:center;padding:60px 0 40px}
+.logo{width:min(380px,80vw);height:auto;color:var(--cream);overflow:visible}
+.logo .c1{opacity:.75;animation:gl1 3.2s infinite steps(1)}
+.logo .c2{opacity:.75;animation:gl2 3.2s infinite steps(1)}
+@keyframes gl1{0%,86%,100%{transform:none}88%{transform:translate(-5px,2px)}92%{transform:translate(4px,-1px)}}
+@keyframes gl2{0%,86%,100%{transform:none}88%{transform:translate(5px,-2px)}92%{transform:translate(-3px,1px)}}
+.logo .mk{animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{filter:drop-shadow(0 0 22px rgba(255,122,168,.45))}}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.1;margin:18px 0 12px;font-weight:750}
+.lead{font-size:19px;color:var(--mut);max-width:600px;margin:0 auto}
+.chips{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap;justify-content:center}
+.chip{display:flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:13.5px}
+.chip b{width:9px;height:9px;border-radius:50%}
+.dl{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:16px 34px;border-radius:16px;font-size:18px;font-weight:650;color:#2a1520;text-decoration:none;background:linear-gradient(135deg,#ffd6e2,#ff8fb3 55%,#e86a9a);box-shadow:0 12px 34px rgba(232,106,154,.38),inset 0 1px 0 rgba(255,255,255,.6);position:relative;overflow:hidden;transition:transform .2s}
+.dl:hover{transform:translateY(-2px)}
+.dl::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.5s 1s infinite}
+@keyframes shine{40%,100%{transform:translateX(120%)}}
+.meta{margin-top:12px;font-size:13.5px;color:var(--mut)}
+section{padding:50px 0}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{padding:22px;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);transition:transform .25s,background .25s}
+.card:hover{transform:translateY(-3px);background:rgba(255,255,255,.075)}
+.card .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:rgba(255,143,179,.14);margin-bottom:12px}
+.card h3{font-size:18px;margin-bottom:5px}
+.card p{color:var(--mut);font-size:14.5px}
+.k{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--acc2);font-weight:650}
+html[dir=rtl] .k{letter-spacing:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.step{padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--glass)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#2a1520;font-weight:700;margin-bottom:10px}
+.step p{color:var(--mut);font-size:14.5px}
+.faq details{border:1px solid var(--line);background:var(--glass);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--mut);margin-top:8px;font-size:14.5px}
+footer{padding:40px 0 50px;color:rgba(246,233,225,.45);font-size:13px;text-align:center}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+html[dir=rtl] body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="bgx"><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+<nav><img src="icon-256.png" alt=""><b data-t="name"></b><span class="sp"></span><a href="#features" data-t="navF"></a><a href="#faq" data-t="navQ"></a><button id="lang"></button></nav>
+
+<header class="hero">
+ <svg class="logo" id="logo" viewBox="226 12 356 202" role="img" aria-label="رسائلي"></svg>
+ <h1 data-t="h1"></h1>
+ <p class="lead" data-t="lead"></p>
+ <div class="chips" id="chips"></div>
+ <a class="dl" id="dl" href="https://github.com/saifothelegend/rasaili/releases/latest/download/Rasaili-Setup.exe"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3zm0 13l7.5 1v-7H3zm8.5 1.2L21 21v-8.5h-9.5zm0-15.4v7.2H21V3z"/></svg><span data-t="dl"></span></a>
+ <div class="meta" data-t="meta"></div>
+</header>
+
+<section id="features" class="reveal">
+ <div class="k" data-t="fk"></div><h2 data-t="fh"></h2><p class="sub" data-t="fs"></p>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="reveal">
+ <div class="k" data-t="ik"></div><h2 data-t="ih"></h2><p class="sub" data-t="is"></p>
+ <div class="steps" id="steps"></div>
+</section>
+
+<section id="faq" class="faq reveal">
+ <div class="k" data-t="qk"></div><h2 data-t="qh"></h2><p class="sub"></p>
+ <div id="qs"></div>
+</section>
+
+<footer data-t="foot"></footer>
+</div>
+<script>
+var T={
+en:{name:"Rasaili",navF:"Features",navQ:"FAQ",other:"عربي",h1:"All your chats. One app.",lead:"Snapchat, Discord, Instagram and WhatsApp side by side in a beautiful liquid-glass inbox for Windows.",
+svc:["Snapchat","Discord","Instagram","WhatsApp"],dl:"Download for Windows",meta:"Free · Windows 10/11 64-bit · about 75 MB · English and Arabic",
+fk:"Features",fh:"Made to replace four apps",fs:"Everything happens inside Rasaili. You never need to open the other apps.",
+f:[["💬","One inbox","Every chat from every service in one list, with unread counts and notifications."],["📞","Calls inside Rasaili","Snapchat calls ring in Rasaili: accept, decline, mute and share your screen."],["🔒","Messages that stay","An encrypted copy of your chats is kept on your PC, even after Snapchat clears them."],["🎮","Game mode","A dark, flat layout that uses almost no CPU while you play."],["🌙","Sleep mode","Close the window and Rasaili rests in the tray with far less memory. New messages and calls still pop up."],["🎨","Your style","Liquid glass, animated, with your wallpaper's colours. Full Arabic (right-to-left) and English."]],
+ik:"Install",ih:"Installed in seconds",is:"A custom installer, no admin rights needed.",
+st:[["Download","Get Rasaili-Setup.exe from the button above."],["Run it","Windows may show \"Windows protected your PC\" because the app isn't code-signed yet: click More info → Run anyway."],["Install","Press Install. Rasaili adds Start menu and desktop shortcuts and appears in Installed apps."],["Sign in","Sign in to each service in its own official page, inside Rasaili."]],
+qk:"FAQ",qh:"Questions",
+q:[["Is Rasaili made by Snapchat, Discord, Meta or WhatsApp?","No. Rasaili is an independent app, not affiliated with or endorsed by any of them. All names belong to their owners."],["Where do my messages go?","Nowhere. Rasaili shows the services' own web pages, signed in as you, on your PC. It never sends your messages or passwords to any server. You type your passwords into the services' own sign-in pages."],["Can using it affect my accounts?","Possibly. Some services (Discord especially) don't allow automated or third-party clients, and WhatsApp and Instagram may restrict accounts that use them. Rasaili only sends what you type, but use it at your own risk. It shows these risks before you connect a service."],["What's the optional Rasaili account?","It syncs your settings between PCs, end-to-end encrypted. The server can't read them. You don't need it to use the app."],["How do I uninstall?","Windows Settings → Apps → Installed apps → Rasaili → Uninstall. You can choose to keep or delete your sign-ins and history."]],
+foot:"Rasaili · رسائلي · For personal use. Not affiliated with Snap Inc., Discord Inc. or Meta Platforms."},
+ar:{name:"رسائلي",navF:"المزايا",navQ:"الأسئلة",other:"English",h1:"كل محادثاتك. تطبيق واحد.",lead:"سناب شات وديسكورد وإنستغرام وواتساب جنباً إلى جنب في صندوق وارد زجاجي جميل لويندوز.",
+svc:["سناب شات","ديسكورد","إنستغرام","واتساب"],dl:"تحميل لويندوز",meta:"مجاني · ويندوز 10/11 بنظام 64 بت · حوالي 75 ميغابايت · العربية والإنجليزية",
+fk:"المزايا",fh:"صُمّم ليغنيك عن أربعة تطبيقات",fs:"كل شيء يحدث داخل رسائلي، فلا تحتاج لفتح التطبيقات الأخرى.",
+f:[["💬","صندوق واحد","كل المحادثات من كل الخدمات في قائمة واحدة، مع عدد غير المقروء والإشعارات."],["📞","المكالمات داخل رسائلي","مكالمات سناب شات ترن في رسائلي: قبول ورفض وكتم الصوت ومشاركة الشاشة."],["🔒","رسائل تبقى","نسخة مشفّرة من محادثاتك تُحفظ على جهازك، حتى بعد أن يحذفها سناب شات."],["🎮","وضع الألعاب","تصميم داكن وبسيط لا يكاد يستهلك المعالج أثناء اللعب."],["🌙","وضع السكون","أغلق النافذة ويرتاح رسائلي في شريط المهام بذاكرة أقل بكثير، وتبقى الرسائل والمكالمات الجديدة تظهر لك."],["🎨","أسلوبك","زجاج سائل متحرك بألوان خلفيتك. يدعم العربية (من اليمين لليسار) والإنجليزية بالكامل."]],
+ik:"التثبيت",ih:"يُثبَّت في ثوانٍ",is:"مثبّت خاص، بدون صلاحيات المسؤول.",
+st:[["حمّل","نزّل Rasaili-Setup.exe من الزر في الأعلى."],["شغّله","قد يعرض ويندوز «ويندوز حمى جهازك» لأن التطبيق غير موقّع رقمياً بعد: اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال»."],["ثبّت","اضغط تثبيت. يضيف رسائلي اختصارات في قائمة ابدأ وسطح المكتب ويظهر في التطبيقات المثبتة."],["سجّل الدخول","سجّل الدخول إلى كل خدمة من صفحتها الرسمية داخل رسائلي."]],
+qk:"الأسئلة",qh:"أسئلة شائعة",
+q:[["هل رسائلي من سناب شات أو ديسكورد أو ميتا أو واتساب؟","لا. رسائلي تطبيق مستقل غير تابع لأي منها ولا معتمد منها. كل الأسماء ملك لأصحابها."],["أين تذهب رسائلي؟","لا تذهب لأي مكان. يعرض رسائلي صفحات الخدمات نفسها، مسجّلاً باسمك، على جهازك. لا يرسل رسائلك أو كلمات مرورك لأي خادم، وتكتب كلمات المرور في صفحات تسجيل الدخول الرسمية للخدمات."],["هل قد يؤثر استخدامه على حساباتي؟","ممكن. بعض الخدمات (خصوصاً ديسكورد) لا تسمح بالبرامج الآلية أو غير الرسمية، وقد يقيّد واتساب وإنستغرام الحسابات التي تستخدمها. رسائلي يرسل فقط ما تكتبه أنت، لكن الاستخدام على مسؤوليتك، ويعرض هذه المخاطر قبل ربط أي خدمة."],["ما هو حساب رسائلي الاختياري؟","يزامن إعداداتك بين أجهزتك بتشفير تام، والخادم لا يستطيع قراءتها. لا تحتاجه لاستخدام التطبيق."],["كيف أزيله؟","إعدادات ويندوز ← التطبيقات ← التطبيقات المثبتة ← رسائلي ← إلغاء التثبيت. يمكنك الاحتفاظ بتسجيلات الدخول والسجل أو حذفها."]],
+foot:"رسائلي · Rasaili · للاستخدام الشخصي. غير تابع لـ Snap Inc. أو Discord Inc. أو Meta Platforms."}};
+var COL=["#fffc00","#5865f2","#d62976","#25d366"];
+var LGW='<g stroke="none"><polygon points="546,94 572,86 572,146 530,206 508,192 546,140"/><rect x="392" y="128" width="120" height="22"/><polygon points="488,110 512,100 512,150 488,150"/><polygon points="458,116 482,108 482,150 458,150"/><polygon points="428,118 452,112 452,150 428,150"/><polygon points="392,40 418,30 418,150 392,150"/><polygon points="340,112 364,104 364,150 340,150"/><rect x="236" y="128" width="128" height="22"/><polygon points="300,34 326,22 326,150 300,150"/><rect x="236" y="128" width="24" height="78"/><polygon points="236,184 478,184 466,206 236,206"/><rect x="274" y="157" width="17" height="17"/><rect x="297" y="163" width="17" height="17"/></g><path d="M370 64 H349 V79 H372 L343 96" fill="none" stroke-width="11" stroke-linejoin="miter"/>';
+document.getElementById("logo").innerHTML='<g class="mk"><g class="c1" fill="#00e5ff" stroke="#00e5ff">'+LGW+'</g><g class="c2" fill="#ff2bd6" stroke="#ff2bd6">'+LGW+'</g><g fill="currentColor" stroke="currentColor">'+LGW+'</g></g>';
+var lang=/^ar/i.test(navigator.language)?"ar":"en";
+try{var sv=localStorage.getItem("rasaili.site.lang");if(sv==="ar"||sv==="en")lang=sv}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function paint(){var l=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=l[e.dataset.t]});
+document.getElementById("lang").textContent=l.other;
+document.getElementById("chips").innerHTML=l.svc.map(function(n,i){return'<span class="chip"><b style="background:'+COL[i]+'"></b>'+esc(n)+'</span>'}).join("");
+document.getElementById("grid").innerHTML=l.f.map(function(f){return'<div class="card"><div class="ic">'+f[0]+'</div><h3>'+esc(f[1])+'</h3><p>'+esc(f[2])+'</p></div>'}).join("");
+document.getElementById("steps").innerHTML=l.st.map(function(s){return'<div class="step"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>'}).join("");
+document.getElementById("qs").innerHTML=l.q.map(function(q){return'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join("");}
+document.getElementById("lang").onclick=function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("rasaili.site.lang",lang)}catch(e){}paint()};
+paint();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(e){io.observe(e)});
+</script>
+</body>
+</html>
