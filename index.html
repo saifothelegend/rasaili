@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rasaili · رسائلي: all your chats in one app</title>
-<meta name="description" content="Rasaili is a Windows app that puts Snapchat, Discord, Telegram, Instagram and WhatsApp in one inbox.">
+<meta name="description" content="Rasaili is a Windows and Android app that puts Snapchat, Discord, Telegram, Instagram and WhatsApp in one inbox.">
 <link rel="icon" href="icon-64.png">
 <style>
 :root{--bg:#1a0f15;--acc:#f0b8c8;--acc2:#ff7aa8;--cream:#f6e9e1;--mut:rgba(246,233,225,.66);--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.05)}
@@ -67,6 +67,62 @@ footer{padding:40px 0 50px;color:rgba(246,233,225,.45);font-size:13px;text-align
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 html[dir=rtl] body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
+.alt{display:block;margin-top:12px;font-size:14px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;background:none;border:0;font-family:inherit;cursor:pointer;margin-inline:auto}
+.alt:hover{color:var(--cream)}
+.note{margin:14px auto 0;max-width:460px;font-size:13.5px;color:var(--mut);padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass)}
+.note:empty{display:none}
+.gbtn{margin-top:18px;font:inherit;font-size:14.5px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--cream);cursor:pointer}
+.gbtn:hover{background:rgba(255,255,255,.09)}
+/* APK install guide */
+#guide{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,4,8,.62);backdrop-filter:blur(8px)}
+#guide.on{display:flex;animation:gIn .3s ease}
+@keyframes gIn{from{opacity:0}}
+.gbox{width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:24px;padding:22px 22px 18px;background:linear-gradient(160deg,#3a2230,#22131b);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);animation:gUp .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes gUp{from{transform:translateY(30px) scale(.97)}}
+.ghead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.ghead h3{font-size:18px;flex:1}
+.gx{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--cream);font-size:18px;cursor:pointer}
+.gsub{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+.gstage{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;min-height:250px}
+.gstage.sw{animation:gSw .35s ease}
+@keyframes gSw{from{opacity:0;transform:translateX(14px)}}
+html[dir=rtl] .gstage.sw{animation-name:gSwR}
+@keyframes gSwR{from{opacity:0;transform:translateX(-14px)}}
+.gn{font-size:12px;color:var(--acc2);font-weight:650;letter-spacing:1px;text-transform:uppercase}
+html[dir=rtl] .gn{letter-spacing:0}
+.gt h4{font-size:19px;margin:4px 0 8px}
+.gt p{color:var(--mut);font-size:14.5px}
+.gt p b{color:var(--cream)}
+.phone{width:150px;height:250px;border-radius:24px;border:5px solid #120a0e;background:#f3eef0;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.4);color:#1c1c1f;font-size:10px;line-height:1.35}
+.phone::before{content:"";position:absolute;top:6px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#120a0e}
+.scr{position:absolute;inset:0;padding:22px 9px 9px;display:flex;flex-direction:column;gap:6px}
+.pcard{background:#fff;border-radius:10px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pcard b{display:block;font-size:10.5px}
+.pcard small{color:#666}
+.pdim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.pdlg{position:absolute;left:8px;right:8px;bottom:12px;background:#fff;border-radius:14px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.pdlg b{display:block;font-size:11px;margin-bottom:4px}
+.pdlg p{color:#555;font-size:9.5px;margin-bottom:8px}
+.prow{display:flex;justify-content:flex-end;gap:10px;font-weight:650;font-size:10px;color:#2a6fdb}
+.prow span{padding:3px 6px;border-radius:6px}
+.hl{position:relative;outline:2px solid #ff4f8b;outline-offset:2px;border-radius:7px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{outline-color:rgba(255,79,139,.25);box-shadow:0 0 0 5px rgba(255,79,139,.18)}}
+.tg{margin-inline-start:auto;width:24px;height:14px;border-radius:9px;background:#2a6fdb;position:relative;flex:none}
+.tg::after{content:"";position:absolute;top:2px;inset-inline-end:2px;width:10px;height:10px;border-radius:50%;background:#fff}
+.srow{display:flex;align-items:center;gap:6px;background:#fff;border-radius:10px;padding:9px 8px;font-size:10px}
+.ahead{font-size:12px;font-weight:700;padding:2px 2px 4px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 4px}
+.app{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8.5px;color:#333}
+.app i{width:32px;height:32px;border-radius:50%;background:#d9d3d6;display:block}
+.app i.me{background:#3b2430 url(icon-64.png) center/100% no-repeat}
+.gfoot{display:flex;align-items:center;gap:10px;margin-top:16px}
+.dots{display:flex;gap:6px;flex:1}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22);transition:width .25s,background .25s}
+.dots i.on{width:20px;border-radius:9px;background:var(--acc)}
+.gb{font:inherit;font-size:14px;padding:9px 16px;border-radius:11px;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer}
+.gb.pri{background:var(--acc);color:#2a1520;border-color:transparent;font-weight:650}
+.gb:disabled{opacity:.35;cursor:default}
+@media (max-width:420px){.gstage{grid-template-columns:1fr;justify-items:center;text-align:center}}
 </style>
 </head>
 <body>
@@ -79,8 +135,10 @@ html[dir=rtl] body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
  <h1 data-t="h1"></h1>
  <p class="lead" data-t="lead"></p>
  <div class="chips" id="chips"></div>
- <a class="dl" id="dl" href="https://github.com/saifothelegend/rasaili/releases/latest/download/Rasaili-Setup.exe"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3zm0 13l7.5 1v-7H3zm8.5 1.2L21 21v-8.5h-9.5zm0-15.4v7.2H21V3z"/></svg><span data-t="dl"></span></a>
- <div class="meta" data-t="meta"></div>
+ <a class="dl" id="dl" href="https://github.com/saifothelegend/rasaili/releases/latest/download/Rasaili-Setup.exe"><span id="dlic"></span><span id="dlt"></span></a>
+ <div class="meta" id="meta"></div>
+ <button class="alt" id="alt" type="button"></button>
+ <div class="note" id="note"></div>
 </header>
 
 <section id="features" class="reveal">
@@ -89,8 +147,9 @@ html[dir=rtl] body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
 </section>
 
 <section class="reveal">
- <div class="k" data-t="ik"></div><h2 data-t="ih"></h2><p class="sub" data-t="is"></p>
+ <div class="k" data-t="ik"></div><h2 id="ih"></h2><p class="sub" id="is"></p>
  <div class="steps" id="steps"></div>
+ <button class="gbtn" id="gopen" type="button"></button>
 </section>
 
 <section id="faq" class="faq reveal">
@@ -100,25 +159,67 @@ html[dir=rtl] body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
 
 <footer data-t="foot"></footer>
 </div>
+<div id="guide" role="dialog" aria-modal="true" aria-labelledby="gtitle">
+ <div class="gbox">
+  <div class="ghead"><h3 id="gtitle"></h3><button class="gx" id="gx" type="button" aria-label="Close">✕</button></div>
+  <p class="gsub" id="gsub"></p>
+  <div class="gstage" id="gstage"></div>
+  <div class="gfoot"><div class="dots" id="gdots"></div><button class="gb" id="gprev" type="button"></button><button class="gb pri" id="gnext" type="button"></button></div>
+ </div>
+</div>
 <script>
 var T={
-en:{name:"Rasaili",navF:"Features",navQ:"FAQ",other:"عربي",h1:"All your chats. One app.",lead:"Snapchat, Discord, Telegram, Instagram and WhatsApp side by side in a beautiful liquid-glass inbox for Windows.",
-svc:["Snapchat","Discord","Telegram","Instagram","WhatsApp"],dl:"Download for Windows",meta:"Free · Windows 10/11 64-bit · 1.2 MB installer (downloads about 93 MB) · English and Arabic",
+en:{name:"Rasaili",navF:"Features",navQ:"FAQ",other:"عربي",h1:"All your chats. One app.",lead:"Snapchat, Discord, Telegram, Instagram and WhatsApp side by side in a beautiful liquid-glass inbox for Windows and Android.",
+svc:["Snapchat","Discord","Telegram","Instagram","WhatsApp"],
+dlW:"Download for Windows",dlA:"Download for Android",
+metaW:"Free · Windows 10/11 64-bit · 1.2 MB installer (downloads about 93 MB) · English and Arabic",
+metaA:"Free · Android 11 or newer · about 6 MB · English and Arabic",
+altW:"Also on Android: get the APK",altA:"Also on Windows: get the installer",
+noteI:"Rasaili isn't on iPhone yet. You can get it for Windows or Android here.",
 fk:"Features",fh:"Made to replace four apps",fs:"Everything happens inside Rasaili. You never need to open the other apps.",
-f:[["💬","One inbox","Every chat from every service in one list, with unread counts and notifications."],["📞","Calls inside Rasaili","Snapchat calls ring in Rasaili: accept, decline, mute and share your screen."],["🔒","Messages that stay","An encrypted copy of your chats is kept on your PC, even after Snapchat clears them."],["🎮","Game mode","A dark, flat layout that uses almost no CPU while you play."],["🌙","Sleep mode","Close the window and Rasaili rests in the tray with far less memory. New messages and calls still pop up."],["🎨","Your style","Liquid glass, animated, with your wallpaper's colours. Full Arabic (right-to-left) and English."]],
-ik:"Install",ih:"Installed in seconds",is:"A custom installer, no admin rights needed.",
-st:[["Download","Get Rasaili-Setup.exe from the button above."],["Run it","Windows may show \"Windows protected your PC\" because the app isn't code-signed yet: click More info → Run anyway."],["Install","Press Install. Rasaili adds Start menu and desktop shortcuts and appears in Installed apps."],["Sign in","Sign in to each service in its own official page, inside Rasaili."]],
+f:[["💬","One inbox","Every chat from every service in one list, with unread counts and notifications."],["📞","Calls inside Rasaili","Snapchat calls ring in Rasaili: accept, decline, mute and share your screen."],["🔒","Messages that stay","An encrypted copy of your chats is kept on your device, even after Snapchat clears them."],["🎮","Game mode","A dark, flat layout that uses almost no CPU while you play."],["🌙","Sleep mode","On Windows, close the window and Rasaili rests in the tray with far less memory. New messages and calls still pop up."],["🎨","Your style","Liquid glass, animated, with your wallpaper's colours. Full Arabic (right-to-left) and English."]],
+ik:"Install",
+ihW:"Installed in seconds",isW:"A custom installer, no admin rights needed.",
+ihA:"Installing on Android",isA:"Rasaili isn't on Google Play, so Android asks you to allow it once.",
+stW:[["Download","Get Rasaili-Setup.exe from the button above."],["Run it","Windows may show \"Windows protected your PC\" because the app isn't code-signed yet: click More info → Run anyway."],["Install","Press Install. Rasaili adds Start menu and desktop shortcuts and appears in Installed apps."],["Sign in","Sign in to each service in its own official page, inside Rasaili."]],
+stA:[["Download","Tap Download for Android on your phone to get Rasaili.apk."],["Allow","When Android asks, let your browser install apps (only this once)."],["Install","Tap Install. If Play Protect warns you, tap More details → Install anyway."],["Sign in","Open Rasaili, allow notifications and sign in to each service in its own official page."]],
+gopen:"Show the step-by-step guide",
+gt:"Install Rasaili on Android",gs:"Your download has started. Follow these steps when it finishes.",gs2:"Follow these steps after downloading Rasaili.apk on your phone.",
+gprev:"Back",gnext:"Next",gdone:"Done",gstep:"Step {n} of {m}",
+g:[["Open the file","When the download finishes, tap <b>Rasaili.apk</b> in the notification. You can also find it in <b>Files › Downloads</b>.","notif"],
+["Allow this source","Android says your browser isn't allowed to install apps. Tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.","allow"],
+["Install","Tap <b>Install</b> and wait a few seconds.","install"],
+["If Play Protect warns you","Rasaili isn't from Google Play, so Play Protect may not know it. Tap <b>More details</b>, then <b>Install anyway</b>.","protect"],
+["Open Rasaili","Tap <b>Open</b> (or the Rasaili icon), accept the terms, allow notifications, then sign in to each service in its own page.","open"]],
+ph:{dl:"Download complete",now:"now",chrome:"Browser",settings:"Settings",cancel:"Cancel",blockT:"Can't install from this source",blockP:"For your security, your phone isn't allowed to install unknown apps from this source.",unk:"Install unknown apps",allow:"Allow from this source",instQ:"Do you want to install this app?",install:"Install",protT:"Play Protect",protP:"This app isn't known to Play Protect.",more:"More details",anyway:"Install anyway",done:"Done",open:"Open",installed:"App installed."},
 qk:"FAQ",qh:"Questions",
-q:[["Is Rasaili made by Snapchat, Discord, Telegram, Meta or WhatsApp?","No. Rasaili is an independent app, not affiliated with or endorsed by any of them. All names belong to their owners."],["Where do my messages go?","Nowhere. Rasaili shows the services' own web pages, signed in as you, on your PC. It never sends your messages or passwords to any server. You type your passwords into the services' own sign-in pages."],["Can using it affect my accounts?","Possibly. Some services (Discord especially) don't allow automated or third-party clients, and WhatsApp and Instagram may restrict accounts that use them. Rasaili only sends what you type, but use it at your own risk. It shows these risks before you connect a service."],["What's the optional Rasaili account?","It syncs your settings between PCs, end-to-end encrypted. The server can't read them. You don't need it to use the app."],["How do I uninstall?","Windows Settings → Apps → Installed apps → Rasaili → Uninstall. You can choose to keep or delete your sign-ins and history."]],
+q:[["Is Rasaili made by Snapchat, Discord, Telegram, Meta or WhatsApp?","No. Rasaili is an independent app, not affiliated with or endorsed by any of them. All names belong to their owners."],["Where do my messages go?","Nowhere. Rasaili shows the services' own web pages, signed in as you, on your device. It never sends your messages or passwords to any server. You type your passwords into the services' own sign-in pages."],["Can using it affect my accounts?","Possibly. Some services (Discord especially) don't allow automated or third-party clients, and WhatsApp and Instagram may restrict accounts that use them. Rasaili only sends what you type, but use it at your own risk. It shows these risks before you connect a service."],["Is there an Android app?","Yes. Open this page on your phone and tap Download for Android. It isn't on Google Play, so Android asks you to allow the install once, and Play Protect may warn you about an app it doesn't know."],["What's the optional Rasaili account?","It syncs your settings between devices, end-to-end encrypted. The server can't read them. You don't need it to use the app."],["How do I uninstall?","Windows: Settings → Apps → Installed apps → Rasaili → Uninstall (you can keep or delete your sign-ins and history). Android: hold the Rasaili icon → Uninstall."]],
 foot:"Rasaili · رسائلي · For personal use. Not affiliated with Snap Inc., Discord Inc. or Meta Platforms."},
-ar:{name:"رسائلي",navF:"المزايا",navQ:"الأسئلة",other:"English",h1:"كل محادثاتك. تطبيق واحد.",lead:"سناب شات وديسكورد وتيليجرام وإنستغرام وواتساب جنباً إلى جنب في صندوق وارد زجاجي جميل لويندوز.",
-svc:["سناب شات","ديسكورد","تيليجرام","إنستغرام","واتساب"],dl:"تحميل لويندوز",meta:"مجاني · ويندوز 10/11 بنظام 64 بت · مثبّت 1.2 ميغابايت (يحمّل حوالي 93 ميغابايت) · العربية والإنجليزية",
+ar:{name:"رسائلي",navF:"المزايا",navQ:"الأسئلة",other:"English",h1:"كل محادثاتك. تطبيق واحد.",lead:"سناب شات وديسكورد وتيليجرام وإنستغرام وواتساب جنباً إلى جنب في صندوق وارد زجاجي جميل لويندوز وأندرويد.",
+svc:["سناب شات","ديسكورد","تيليجرام","إنستغرام","واتساب"],
+dlW:"تحميل لويندوز",dlA:"تحميل لأندرويد",
+metaW:"مجاني · ويندوز 10/11 بنظام 64 بت · مثبّت 1.2 ميغابايت (يحمّل حوالي 93 ميغابايت) · العربية والإنجليزية",
+metaA:"مجاني · أندرويد 11 أو أحدث · حوالي 6 ميغابايت · العربية والإنجليزية",
+altW:"متوفر أيضاً لأندرويد: حمّل ملف APK",altA:"متوفر أيضاً لويندوز: حمّل المثبّت",
+noteI:"رسائلي غير متوفر للآيفون بعد. يمكنك تحميله لويندوز أو أندرويد من هنا.",
 fk:"المزايا",fh:"صُمّم ليغنيك عن أربعة تطبيقات",fs:"كل شيء يحدث داخل رسائلي، فلا تحتاج لفتح التطبيقات الأخرى.",
-f:[["💬","صندوق واحد","كل المحادثات من كل الخدمات في قائمة واحدة، مع عدد غير المقروء والإشعارات."],["📞","المكالمات داخل رسائلي","مكالمات سناب شات ترن في رسائلي: قبول ورفض وكتم الصوت ومشاركة الشاشة."],["🔒","رسائل تبقى","نسخة مشفّرة من محادثاتك تُحفظ على جهازك، حتى بعد أن يحذفها سناب شات."],["🎮","وضع الألعاب","تصميم داكن وبسيط لا يكاد يستهلك المعالج أثناء اللعب."],["🌙","وضع السكون","أغلق النافذة ويرتاح رسائلي في شريط المهام بذاكرة أقل بكثير، وتبقى الرسائل والمكالمات الجديدة تظهر لك."],["🎨","أسلوبك","زجاج سائل متحرك بألوان خلفيتك. يدعم العربية (من اليمين لليسار) والإنجليزية بالكامل."]],
-ik:"التثبيت",ih:"يُثبَّت في ثوانٍ",is:"مثبّت خاص، بدون صلاحيات المسؤول.",
-st:[["حمّل","نزّل Rasaili-Setup.exe من الزر في الأعلى."],["شغّله","قد يعرض ويندوز «ويندوز حمى جهازك» لأن التطبيق غير موقّع رقمياً بعد: اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال»."],["ثبّت","اضغط تثبيت. يضيف رسائلي اختصارات في قائمة ابدأ وسطح المكتب ويظهر في التطبيقات المثبتة."],["سجّل الدخول","سجّل الدخول إلى كل خدمة من صفحتها الرسمية داخل رسائلي."]],
+f:[["💬","صندوق واحد","كل المحادثات من كل الخدمات في قائمة واحدة، مع عدد غير المقروء والإشعارات."],["📞","المكالمات داخل رسائلي","مكالمات سناب شات ترن في رسائلي: قبول ورفض وكتم الصوت ومشاركة الشاشة."],["🔒","رسائل تبقى","نسخة مشفّرة من محادثاتك تُحفظ على جهازك، حتى بعد أن يحذفها سناب شات."],["🎮","وضع الألعاب","تصميم داكن وبسيط لا يكاد يستهلك المعالج أثناء اللعب."],["🌙","وضع السكون","على ويندوز، أغلق النافذة ويرتاح رسائلي في شريط المهام بذاكرة أقل بكثير، وتبقى الرسائل والمكالمات الجديدة تظهر لك."],["🎨","أسلوبك","زجاج سائل متحرك بألوان خلفيتك. يدعم العربية (من اليمين لليسار) والإنجليزية بالكامل."]],
+ik:"التثبيت",
+ihW:"يُثبَّت في ثوانٍ",isW:"مثبّت خاص، بدون صلاحيات المسؤول.",
+ihA:"التثبيت على أندرويد",isA:"رسائلي غير موجود في متجر Google Play، لذلك يطلب أندرويد السماح به مرة واحدة.",
+stW:[["حمّل","نزّل Rasaili-Setup.exe من الزر في الأعلى."],["شغّله","قد يعرض ويندوز «ويندوز حمى جهازك» لأن التطبيق غير موقّع رقمياً بعد: اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال»."],["ثبّت","اضغط تثبيت. يضيف رسائلي اختصارات في قائمة ابدأ وسطح المكتب ويظهر في التطبيقات المثبتة."],["سجّل الدخول","سجّل الدخول إلى كل خدمة من صفحتها الرسمية داخل رسائلي."]],
+stA:[["حمّل","اضغط «تحميل لأندرويد» من هاتفك لتنزيل Rasaili.apk."],["اسمح","عندما يسألك أندرويد، اسمح للمتصفح بتثبيت التطبيقات (مرة واحدة فقط)."],["ثبّت","اضغط «تثبيت». إذا ظهر تحذير Play Protect، اضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال»."],["سجّل الدخول","افتح رسائلي، واسمح بالإشعارات، وسجّل الدخول إلى كل خدمة من صفحتها الرسمية."]],
+gopen:"اعرض الشرح خطوة بخطوة",
+gt:"تثبيت رسائلي على أندرويد",gs:"بدأ التحميل. اتبع هذه الخطوات عندما ينتهي.",gs2:"اتبع هذه الخطوات بعد تحميل Rasaili.apk على هاتفك.",
+gprev:"السابق",gnext:"التالي",gdone:"تم",gstep:"الخطوة {n} من {m}",
+g:[["افتح الملف","عندما ينتهي التحميل، اضغط على <b>Rasaili.apk</b> في الإشعار. يمكنك أيضاً إيجاده في <b>الملفات ‹ التنزيلات</b>.","notif"],
+["اسمح بهذا المصدر","يقول أندرويد إن المتصفح غير مسموح له بتثبيت التطبيقات. اضغط <b>الإعدادات</b>، وفعّل <b>السماح من هذا المصدر</b>، ثم ارجع.","allow"],
+["ثبّت","اضغط <b>تثبيت</b> وانتظر بضع ثوانٍ.","install"],
+["إذا ظهر تحذير Play Protect","رسائلي ليس من متجر Google Play، لذلك قد لا يعرفه Play Protect. اضغط <b>مزيد من التفاصيل</b> ثم <b>التثبيت على أي حال</b>.","protect"],
+["افتح رسائلي","اضغط <b>فتح</b> (أو أيقونة رسائلي)، ووافق على الشروط، واسمح بالإشعارات، ثم سجّل الدخول إلى كل خدمة من صفحتها.","open"]],
+ph:{dl:"اكتمل التحميل",now:"الآن",chrome:"المتصفح",settings:"الإعدادات",cancel:"إلغاء",blockT:"لا يمكن التثبيت من هذا المصدر",blockP:"لحمايتك، هاتفك غير مسموح له بتثبيت تطبيقات غير معروفة من هذا المصدر.",unk:"تثبيت التطبيقات غير المعروفة",allow:"السماح من هذا المصدر",instQ:"هل تريد تثبيت هذا التطبيق؟",install:"تثبيت",protT:"Play Protect",protP:"هذا التطبيق غير معروف لـ Play Protect.",more:"مزيد من التفاصيل",anyway:"التثبيت على أي حال",done:"تم",open:"فتح",installed:"تم تثبيت التطبيق."},
 qk:"الأسئلة",qh:"أسئلة شائعة",
-q:[["هل رسائلي من سناب شات أو ديسكورد أو تيليجرام أو ميتا أو واتساب؟","لا. رسائلي تطبيق مستقل غير تابع لأي منها ولا معتمد منها. كل الأسماء ملك لأصحابها."],["أين تذهب رسائلي؟","لا تذهب لأي مكان. يعرض رسائلي صفحات الخدمات نفسها، مسجّلاً باسمك، على جهازك. لا يرسل رسائلك أو كلمات مرورك لأي خادم، وتكتب كلمات المرور في صفحات تسجيل الدخول الرسمية للخدمات."],["هل قد يؤثر استخدامه على حساباتي؟","ممكن. بعض الخدمات (خصوصاً ديسكورد) لا تسمح بالبرامج الآلية أو غير الرسمية، وقد يقيّد واتساب وإنستغرام الحسابات التي تستخدمها. رسائلي يرسل فقط ما تكتبه أنت، لكن الاستخدام على مسؤوليتك، ويعرض هذه المخاطر قبل ربط أي خدمة."],["ما هو حساب رسائلي الاختياري؟","يزامن إعداداتك بين أجهزتك بتشفير تام، والخادم لا يستطيع قراءتها. لا تحتاجه لاستخدام التطبيق."],["كيف أزيله؟","إعدادات ويندوز ← التطبيقات ← التطبيقات المثبتة ← رسائلي ← إلغاء التثبيت. يمكنك الاحتفاظ بتسجيلات الدخول والسجل أو حذفها."]],
+q:[["هل رسائلي من سناب شات أو ديسكورد أو تيليجرام أو ميتا أو واتساب؟","لا. رسائلي تطبيق مستقل غير تابع لأي منها ولا معتمد منها. كل الأسماء ملك لأصحابها."],["أين تذهب رسائلي؟","لا تذهب لأي مكان. يعرض رسائلي صفحات الخدمات نفسها، مسجّلاً باسمك، على جهازك. لا يرسل رسائلك أو كلمات مرورك لأي خادم، وتكتب كلمات المرور في صفحات تسجيل الدخول الرسمية للخدمات."],["هل قد يؤثر استخدامه على حساباتي؟","ممكن. بعض الخدمات (خصوصاً ديسكورد) لا تسمح بالبرامج الآلية أو غير الرسمية، وقد يقيّد واتساب وإنستغرام الحسابات التي تستخدمها. رسائلي يرسل فقط ما تكتبه أنت، لكن الاستخدام على مسؤوليتك، ويعرض هذه المخاطر قبل ربط أي خدمة."],["هل يوجد تطبيق لأندرويد؟","نعم. افتح هذه الصفحة من هاتفك واضغط «تحميل لأندرويد». التطبيق غير موجود في متجر Google Play، لذلك يطلب أندرويد السماح بالتثبيت مرة واحدة، وقد يحذّرك Play Protect من تطبيق لا يعرفه."],["ما هو حساب رسائلي الاختياري؟","يزامن إعداداتك بين أجهزتك بتشفير تام، والخادم لا يستطيع قراءتها. لا تحتاجه لاستخدام التطبيق."],["كيف أزيله؟","ويندوز: الإعدادات ← التطبيقات ← التطبيقات المثبتة ← رسائلي ← إلغاء التثبيت (يمكنك الاحتفاظ بتسجيلات الدخول والسجل أو حذفها). أندرويد: اضغط مطولاً على أيقونة رسائلي ← إلغاء التثبيت."]],
 foot:"رسائلي · Rasaili · للاستخدام الشخصي. غير تابع لـ Snap Inc. أو Discord Inc. أو Meta Platforms."}};
 var COL=["#fffc00","#5865f2","#2aabee","#d62976","#25d366"];
 var LGW='<g stroke="none"><polygon points="546,94 572,86 572,146 530,206 508,192 546,140"/><rect x="392" y="128" width="120" height="22"/><polygon points="488,110 512,100 512,150 488,150"/><polygon points="458,116 482,108 482,150 458,150"/><polygon points="428,118 452,112 452,150 428,150"/><polygon points="392,40 418,30 418,150 392,150"/><polygon points="340,112 364,104 364,150 340,150"/><rect x="236" y="128" width="128" height="22"/><polygon points="300,34 326,22 326,150 300,150"/><rect x="236" y="128" width="24" height="78"/><polygon points="236,184 478,184 466,206 236,206"/><rect x="274" y="157" width="17" height="17"/><rect x="297" y="163" width="17" height="17"/></g><path d="M370 64 H349 V79 H372 L343 96" fill="none" stroke-width="11" stroke-linejoin="miter"/>';
@@ -126,13 +227,64 @@ document.getElementById("logo").innerHTML='<g class="mk"><g class="c1" fill="#00
 var lang=/^ar/i.test(navigator.language)?"ar":"en";
 try{var sv=localStorage.getItem("rasaili.site.lang");if(sv==="ar"||sv==="en")lang=sv}catch(e){}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function paint(){var l=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+/* which download: Android phones get the APK, everything else the Windows installer (the link under the button switches) */
+var UA=navigator.userAgent||"",IS_AND=/Android/i.test(UA),IS_IOS=/iPhone|iPad|iPod/i.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var plat=IS_AND?"a":"w";
+var REL="https://github.com/saifothelegend/rasaili/releases/latest/download/",URL_W=REL+"Rasaili-Setup.exe",URL_A=REL+"Rasaili.apk";
+var IC_W='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zm0 13l7.5 1v-7H3zm8.5 1.2L21 21v-8.5h-9.5zm0-15.4v7.2H21V3z"/></svg>';
+var IC_A='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 9.4l1.7-2.9a.4.4 0 0 0-.7-.4l-1.7 3A10.4 10.4 0 0 0 12 8.2c-1.7 0-3.3.3-4.8.9l-1.7-3a.4.4 0 1 0-.7.4l1.7 2.9A9.6 9.6 0 0 0 2 17h20a9.6 9.6 0 0 0-4.5-7.6zM7.4 14.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm9.2 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>';
+
+function paint(){var l=T[lang],a=plat==="a";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
 document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=l[e.dataset.t]});
 document.getElementById("lang").textContent=l.other;
+var dl=document.getElementById("dl");dl.href=a?URL_A:URL_W;
+document.getElementById("dlic").innerHTML=a?IC_A:IC_W;
+document.getElementById("dlt").textContent=a?l.dlA:l.dlW;
+document.getElementById("meta").textContent=a?l.metaA:l.metaW;
+document.getElementById("alt").textContent=a?l.altA:l.altW;
+document.getElementById("note").textContent=IS_IOS?l.noteI:"";
+document.getElementById("ih").textContent=a?l.ihA:l.ihW;
+document.getElementById("is").textContent=a?l.isA:l.isW;
+document.getElementById("gopen").textContent=l.gopen;
+document.getElementById("gopen").style.display=a?"":"none";
 document.getElementById("chips").innerHTML=l.svc.map(function(n,i){return'<span class="chip"><b style="background:'+COL[i]+'"></b>'+esc(n)+'</span>'}).join("");
 document.getElementById("grid").innerHTML=l.f.map(function(f){return'<div class="card"><div class="ic">'+f[0]+'</div><h3>'+esc(f[1])+'</h3><p>'+esc(f[2])+'</p></div>'}).join("");
-document.getElementById("steps").innerHTML=l.st.map(function(s){return'<div class="step"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>'}).join("");
-document.getElementById("qs").innerHTML=l.q.map(function(q){return'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join("");}
+document.getElementById("steps").innerHTML=(a?l.stA:l.stW).map(function(s){return'<div class="step"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>'}).join("");
+document.getElementById("qs").innerHTML=l.q.map(function(q){return'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join("");
+if(G.on)gPaint(false);}
+
+/* ---- APK install guide: a drawn phone screen per step */
+var G={on:false,i:0,started:false};
+function scr(k,p){
+ if(k==="notif")return'<div class="scr" style="background:#e9e4e7"><div class="pcard hl"><small>'+esc(p.chrome)+' · '+esc(p.now)+'</small><b>Rasaili.apk</b><small>'+esc(p.dl)+'</small></div><div class="pcard"><small>&nbsp;</small><b style="background:#e6e1e4;height:8px;border-radius:4px"></b></div></div>';
+ if(k==="allow")return'<div class="scr"><div class="ahead">'+esc(p.unk)+'</div><div class="srow">'+esc(p.chrome)+'</div><div class="srow hl">'+esc(p.allow)+'<span class="tg"></span></div></div><div class="pdim" style="background:transparent"></div>';
+ if(k==="install")return'<div class="scr"></div><div class="pdim"></div><div class="pdlg"><b style="display:flex;align-items:center;gap:6px"><i style="width:18px;height:18px;border-radius:50%;background:#3b2430 url(icon-64.png) center/100%;display:inline-block"></i>'+esc(T[lang].name)+'</b><p>'+esc(p.instQ)+'</p><div class="prow"><span>'+esc(p.cancel)+'</span><span class="hl">'+esc(p.install)+'</span></div></div>';
+ if(k==="protect")return'<div class="scr"></div><div class="pdim"></div><div class="pdlg"><b>'+esc(p.protT)+'</b><p>'+esc(p.protP)+'</p><div class="prow" style="flex-direction:column;align-items:flex-end;gap:4px"><span class="hl">'+esc(p.more)+' › '+esc(p.anyway)+'</span><span style="color:#888">'+esc(p.done)+'</span></div></div>';
+ return'<div class="scr"><div class="apps"><span class="app"><i></i></span><span class="app"><i></i></span><span class="app hl"><i class="me"></i>'+esc(T[lang].name)+'</span><span class="app"><i></i></span><span class="app"><i></i></span><span class="app"><i></i></span></div></div><div class="pdlg"><b>'+esc(p.installed)+'</b><div class="prow"><span>'+esc(p.done)+'</span><span class="hl">'+esc(p.open)+'</span></div></div>';}
+function gPaint(anim){var l=T[lang],s=l.g[G.i],n=l.g.length;
+ document.getElementById("gtitle").textContent=l.gt;
+ document.getElementById("gsub").textContent=G.started?l.gs:l.gs2;
+ var st=document.getElementById("gstage");
+ /* the step text has only our own <b> markup */
+ st.innerHTML='<div class="phone">'+scr(s[2],l.ph)+'</div><div class="gt"><div class="gn">'+esc(l.gstep.replace("{n}",G.i+1).replace("{m}",n))+'</div><h4>'+esc(s[0])+'</h4><p>'+s[1]+'</p></div>';
+ if(anim){st.classList.remove("sw");void st.offsetWidth;st.classList.add("sw")}
+ document.getElementById("gdots").innerHTML=l.g.map(function(_,j){return'<i class="'+(j===G.i?"on":"")+'"></i>'}).join("");
+ var pv=document.getElementById("gprev");pv.textContent=l.gprev;pv.disabled=G.i===0;
+ document.getElementById("gnext").textContent=G.i===n-1?l.gdone:l.gnext;}
+function gOpen(started){G.on=true;G.i=0;G.started=!!started;document.getElementById("guide").classList.add("on");gPaint(false);document.getElementById("gnext").focus()}
+function gClose(){G.on=false;document.getElementById("guide").classList.remove("on")}
+function gGo(d){var n=T[lang].g.length,j=G.i+d;if(j<0)return;if(j>=n){gClose();return}G.i=j;gPaint(true)}
+document.getElementById("gnext").onclick=function(){gGo(1)};
+document.getElementById("gprev").onclick=function(){gGo(-1)};
+document.getElementById("gx").onclick=gClose;
+document.getElementById("guide").onclick=function(e){if(e.target===this)gClose()};
+document.addEventListener("keydown",function(e){if(!G.on)return;if(e.key==="Escape")gClose();else if(e.key==="ArrowRight")gGo(lang==="ar"?-1:1);else if(e.key==="ArrowLeft")gGo(lang==="ar"?1:-1)});
+/* the APK link downloads as usual; the guide opens over the page right after */
+document.getElementById("dl").addEventListener("click",function(){if(plat==="a")setTimeout(function(){gOpen(true)},400)});
+document.getElementById("gopen").onclick=function(){gOpen(false)};
+document.getElementById("alt").onclick=function(){plat=plat==="a"?"w":"a";paint()};
+
 document.getElementById("lang").onclick=function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("rasaili.site.lang",lang)}catch(e){}paint()};
 paint();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.12});
